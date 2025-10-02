@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!doctype html>
 <html lang="en">
 <head>
@@ -78,3 +79,85 @@
   </script>
 </body>
 </html>
+=======
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Todo App</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1 { text-align: center; }
+    form { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
+    input { padding: 8px; font-size: 16px; flex: 1; }
+    button { padding: 8px 15px; font-size: 16px; }
+    ul { list-style: none; padding: 0; max-width: 400px; margin: auto; }
+    li { padding: 10px; border-bottom: 1px solid #ccc; display: flex; justify-content: space-between; }
+    li.done span { text-decoration: line-through; color: gray; }
+  </style>
+</head>
+<body>
+  <h1>Todo List</h1>
+  <form id="todoForm">
+    <input type="text" id="todoInput" placeholder="Add a new task..." />
+    <button type="submit">Add</button>
+  </form>
+  <ul id="todoList"></ul>
+
+  <script>
+    const form = document.getElementById("todoForm");
+    const input = document.getElementById("todoInput");
+    const list = document.getElementById("todoList");
+
+    let todos = JSON.parse(localStorage.getItem("todos") || "[]");
+
+    function render() {
+      list.innerHTML = "";
+      todos.forEach((todo, i) => {
+        const li = document.createElement("li");
+        if (todo.done) li.classList.add("done");
+        const span = document.createElement("span");
+        span.textContent = todo.text;
+        const actions = document.createElement("div");
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.textContent = todo.done ? "Undo" : "Done";
+        toggleBtn.onclick = () => {
+          todos[i].done = !todos[i].done;
+          save();
+        };
+
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "Delete";
+        delBtn.onclick = () => {
+          todos.splice(i, 1);
+          save();
+        };
+
+        actions.appendChild(toggleBtn);
+        actions.appendChild(delBtn);
+        li.appendChild(span);
+        li.appendChild(actions);
+        list.appendChild(li);
+      });
+    }
+
+    function save() {
+      localStorage.setItem("todos", JSON.stringify(todos));
+      render();
+    }
+
+    form.onsubmit = e => {
+      e.preventDefault();
+      if (input.value.trim()) {
+        todos.push({ text: input.value.trim(), done: false });
+        input.value = "";
+        save();
+      }
+    };
+
+    render();
+  </script>
+</body>
+</html>
+>>>>>>> 8762e546980c1dbc9571da2e01ca4239c6e2916c
